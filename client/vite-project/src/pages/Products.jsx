@@ -14,13 +14,13 @@ export default function Products() {
   }, []);
 
   const fetchCategories = async () => {
-    const res = await axios.get("http://localhost:5000/api/categories");
+    const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/categories`);
     setCategories(res.data);
   };
 
   const addProduct = async () => {
     try {
-      await axios.post("http://localhost:5000/api/products", {
+      await axios.post(`${import.meta.env.VITE_API_URL}/api/products`, {
         id,
         name,
         category_id: categoryId,
