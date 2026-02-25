@@ -10,20 +10,20 @@ export default function Categories() {
   }, []);
 
   const fetchCategories = async () => {
-    const res = await axios.get("http://localhost:5000/api/categories");
+    const res = await axios.get(`${import.meta.env.VITE_API_URL}api/categories`);
     setCategories(res.data);
   };
 
   const addCategory = async () => {
     if (!name) return;
 
-    await axios.post("http://localhost:5000/api/categories", { name });
+    await axios.post(`${import.meta.env.VITE_API_URL}/api/categories`, { name });
     setName("");
     fetchCategories();
   };
 
   const deleteCategory = async (id) => {
-    await axios.delete(`http://localhost:5000/api/categories/${id}`);
+    await axios.delete(`${import.meta.env.VITE_API_URL}/${id}`);
     fetchCategories();
   };
 
