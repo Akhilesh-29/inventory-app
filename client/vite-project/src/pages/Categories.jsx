@@ -10,7 +10,7 @@ export default function Categories() {
   }, []);
 
   const fetchCategories = async () => {
-    const res = await axios.get(`${import.meta.env.VITE_API_URL}api/categories`);
+    const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/categories`);
     setCategories(res.data);
   };
 
