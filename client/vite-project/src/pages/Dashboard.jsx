@@ -8,7 +8,7 @@ export default function Dashboard() {
 
   const fetchProductById = async (id) => {
     try {
-      const res = await axios.get(`http://localhost:5000/api/products/${id}`);
+      const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/products/${id}`);
       setProduct(res.data);
     } catch {
       setProduct(null);
@@ -20,7 +20,7 @@ export default function Dashboard() {
   };
 
   const stockIn = async () => {
-    await axios.post("http://localhost:5000/api/stock/in", {
+    await axios.post(`${import.meta.env.VITE_API_URL}/api/stock/in`, {
       product_id: productId,
       quantity: 1,
     });
@@ -29,7 +29,7 @@ export default function Dashboard() {
 
   const stockOut = async () => {
     try {
-      await axios.post("http://localhost:5000/api/stock/out", {
+      await axios.post(`${import.meta.env.VITE_API_URL}/api/stock/out`, {
         product_id: productId,
         quantity: 1,
       });
@@ -46,7 +46,7 @@ export default function Dashboard() {
   }, []);
 
   const fetchAllProducts = async () => {
-    const res = await axios.get("http://localhost:5000/api/products");
+    const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/products`);
     setProducts(res.data);
   };
 
